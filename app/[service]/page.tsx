@@ -37,7 +37,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
             <nav className="serviceBreadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>{page.label}</span></nav>
             <p className="eyebrow">SANDS FISH FARM · KANYANYA, KAMPALA</p>
             <h1>{page.heading}</h1><p className="serviceIntro">{page.intro}</p>
-            {page.slug === 'fish-farming-training-uganda' ? <a className="button primary" href="#saturday-training">Choose a Saturday</a> : <a className="button primary" href={page.enquiry}>{page.action} →</a>}
+            {page.slug === 'fish-farming-training-uganda' ? <div className="heroActions"><a className="button primary" href="#online-training">Request online training</a><a className="button" href="#saturday-training">Choose a Saturday practical</a></div> : <a className="button primary" href={page.enquiry}>{page.action} →</a>}
           </div>
           <aside className="serviceHighlight">
             {page.slug === 'fish-tanks-uganda' && <img className="serviceIllustration" src="/images/tank-rim.webp" width="760" height="448" alt="Illustration of the blue liner folded over a tank rim" />}
