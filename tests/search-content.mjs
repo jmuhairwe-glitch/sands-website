@@ -31,6 +31,10 @@ const { default: Enquiry, trainingCost } = loadTs('app/enquire/Enquiry.tsx');
 const { default: EnquiryPage } = loadTs('app/enquire/page.tsx');
 const { enquiryTopics } = loadTs('lib/enquiry-topics.ts');
 const { servicePages } = loadTs('lib/service-pages.ts');
+const { feedOrderTotal } = loadTs('lib/feed-offer.ts');
+assert.equal(feedOrderTotal(999), null);
+assert.equal(feedOrderTotal(1000), 3500000);
+assert.equal(feedOrderTotal(1500), 5250000);
 const { default: sitemap } = loadTs('app/sitemap.ts');
 
 for (const topic of enquiryTopics) {

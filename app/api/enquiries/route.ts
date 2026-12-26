@@ -1,3 +1,4 @@
+import {feedOrderTotal} from '../../../lib/feed-offer';
 import { NextRequest, NextResponse } from 'next/server';
 import { SANDS_SUPABASE_URL, SANDS_SUPABASE_PUBLISHABLE_KEY } from '../../../lib/feeding-public-config';
 export async function POST(request: NextRequest) {
@@ -11,6 +12,11 @@ export async function POST(request: NextRequest) {
  if(b.website || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(b.id||'') || !['Training','Fingerlings','Fish feeds','Tanks & recycling','Something else'].includes(b.topic) || !clean(b.customer_name,160)||!clean(b.location,300)||!/^\+?[0-9 ()-]{7,25}$/.test(b.phone||'')||!clean(b.message,10000)||!b.details||typeof b.details!=='object'||Array.isArray(b.details)||JSON.stringify(b.details).length>12000) return NextResponse.json({error:'Please check your name, phone number and enquiry details.'},{status:400});
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kampala',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  if(b.preferred_date && (!/^\d{4}-\d{2}-\d{2}$/.test(b.preferred_date)||b.preferred_date<today))return NextResponse.json({error:'Please choose today or a future date.'},{status:400});
+ if(b.topic==='Fish feeds'){
+   const total=feedOrderTotal(b.details.quantity);
+   if(total===null)return NextResponse.json({error:'The minimum feed order is one tonne (1,000 kg).'}, {status:400});
+   b.details.estimated_total=total;
+ }
  if(b.topic==='Training' && b.details.course==='Live online class'){
    const time=b.details.preferred_time;
    if(!b.preferred_date || b.preferred_date<'2026-12-26' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time||'') ||

@@ -54,3 +54,11 @@
 .trainingIllustration { margin: 0 0 18px; }
 .trainingIllustration figcaption { font-size: .85rem; }
 .tankAssemblyVideo { display: block; width: 100%; height: auto; border-radius: 12px; background: #102d37; }
+
+.budgetTable { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+.budgetTable caption { text-align: left; font-weight: 700; margin-bottom: .6rem; }
+.budgetTable th, .budgetTable td { padding: .65rem .45rem; text-align: left; border-bottom: 1px solid #dae5ed; }
+.budgetTable th:last-child, .budgetTable td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.budgetTable tfoot { font-weight: 700; }
+
+.trainingIllustration .serviceIllustration { aspect-ratio: 4 / 3; object-fit: cover; }

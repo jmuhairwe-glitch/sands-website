@@ -1,4 +1,4 @@
-import { businessData, pageMetadata } from '../lib/site';
+import { businessData, directionsUrl, pageMetadata, reviewUrl } from '../lib/site';
 import { servicePages } from '../lib/service-pages';
 import StructuredData from './components/StructuredData';
 
@@ -11,14 +11,14 @@ const whatsapp = (message: string) => `https://wa.me/256756188061?text=${encodeU
 const fingerlings = "/enquire?topic=Fingerlings";
 const training = "/enquire?topic=Training";
 const visit = whatsapp("Hello SANDS, I found you on sands.co.ug and would like to arrange a farm visit. Preferred date: __. Number of visitors: __. Purpose: __. Please confirm availability, any fees and directions.");
-const directions = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("SANDS FISH FARM Plot 3A Drake Lane Kanyanya Kampala Uganda");
+
 
 const services = [
   { icon: "🐟", title: "Catfish Fingerlings", text: "Plan your next catfish stocking. View the published price, order requirements and collection information.", href: '/catfish-fingerlings-uganda', action: 'Catfish sizes & orders' },
   { icon: "🐟", title: "Tilapia Fingerlings", text: "Discuss the batch, fish size and quantity that suit your pond or tank, with availability confirmed before ordering.", href: '/tilapia-fingerlings-uganda', action: 'Tilapia sizes & orders' },
   { icon: "💧", title: "Fish Tanks & RAS Systems", text: "Discuss tanks, circulation and filtration for your available space, water source and production goals.", href: '/fish-tanks-uganda', action: 'Plan a tank system' },
   { icon: "🌾", title: "Customised Fish Feeds", text: "Floating and sinking feeds customised to your species, growth stage and requirements. Confirm the specification and price with SANDS.", href: '/fish-feeds-uganda', action: 'Feed types & guide prices' },
-  { icon: "👥", title: "Practical Fish-Farming Training", text: "Compare one-day, residential and hatchery training options at the farm, then request a suitable date.", href: '/fish-farming-training-uganda', action: 'Courses & training fees' },
+  { icon: "👥", title: "Practical Fish-Farming Training", text: "Compare live online, one-day practical and residential courses, then request a suitable date.", href: '/fish-farming-training-uganda', action: 'Courses & training fees' },
   { icon: "📈", title: "Start or Improve Your Farm", text: "Work through the water, space, equipment, fish and feed budget for your own fish-farming project.", href: '/fish-farming-uganda', action: 'Explore the planning guide' },
 ];
 
@@ -131,7 +131,7 @@ export default function Home() {
               <li>Water quality, filtration and everyday tank management</li>
               <li>Hatchery and fingerling management</li>
             </ul>
-            <p>One day: UGX 100,000 per person or UGX 350,000 for 4–10 people. Two weeks: UGX 1,400,000 per person or UGX 4,900,000 for 4–10, including meals and accommodation. Two-month hatchery training: UGX 5,000,000 plus operational costs. Choose a preferred date; we confirm availability before booking.</p>
+            <p>Live online: UGX 50,000 per person for 90 minutes. One day at the farm: UGX 100,000 per person or UGX 350,000 for 4–10 people. Two weeks: UGX 1,400,000 per person or UGX 4,900,000 for 4–10, including meals and accommodation. Two-month hatchery training: UGX 5,000,000 plus operational costs. Choose a preferred date; we confirm availability before booking.</p>
             <a className="button primary" href={training} target="_blank" rel="noreferrer">View prices & choose a date</a>
           </div>
           <aside className="visitPanel">
@@ -141,7 +141,7 @@ export default function Home() {
             <p>Contact us before travelling so we can confirm a suitable time, arrangements and any applicable visit fees.</p>
             <div className="visitActions">
               <a className="button primary" href={visit} target="_blank" rel="noreferrer">Arrange a farm visit</a>
-              <a className="serviceLink" href={directions} target="_blank" rel="noreferrer">Find SANDS on Google Maps →</a>
+              <a className="serviceLink" href={directionsUrl} target="_blank" rel="noreferrer">Find SANDS on Google Maps →</a>
             </div>
           </aside>
         </div>
@@ -154,7 +154,7 @@ export default function Home() {
           <details><summary>How do I order fingerlings?</summary><p>Catfish and tilapia fingerlings cost UGX 500 each, regardless of collection stage. Use our enquiry page to calculate a total and request your stocking date. Sizes, availability and transport are confirmed before ordering.</p></details>
           <details><summary>Can you help me plan a tank system?</summary><p>Tell us your location, available space, water source and intended production scale. Photos and measurements will help us discuss your requirements and the next steps for an assessment or quotation.</p></details>
           <details><summary>Can I visit without booking?</summary><p>Please call or WhatsApp first to confirm visiting arrangements and a suitable time with the farm team.</p></details>
-          <details><summary>How much is training?</summary><p>One-day training is UGX 100,000 per person or UGX 350,000 for 4–10 people. Use our enquiry page to compare all courses, calculate your group total and request a date.</p></details>
+          <details><summary>How much is training?</summary><p>Live online training is UGX 50,000 per person. One-day training at the farm is UGX 100,000 per person or UGX 350,000 for 4–10 people. Use our enquiry page to compare all courses, calculate your group total and request a date.</p></details>
         </div>
       </section>
 
@@ -171,7 +171,7 @@ export default function Home() {
             <p><strong>Email:</strong> <a href="mailto:james@sands.co.ug">james@sands.co.ug</a></p>
             <p><strong>Location:</strong> Plot 3A, Drake Lane, Kanyanya, off Bahai Road, Kampala, Uganda</p>
           </div>
-          <div className="contactCta">
+          <div className="contactCta"><p>Have you trained with us or collected an order? <a href={reviewUrl}>Share your experience on Google.</a></p>
             <h3>Ready to talk fish farming?</h3>
             <p>Tell us what you need, your location and your preferred date. Our team will confirm the next steps.</p>
             <a className="button primary"

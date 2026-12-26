@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
 import { servicePages, getServicePage } from '../../lib/service-pages';
-import { businessData, directionsUrl, farmAddress, pageMetadata, siteUrl, whatsappUrl } from '../../lib/site';
+import { businessData, directionsUrl, reviewUrl, farmAddress, pageMetadata, siteUrl, whatsappUrl } from '../../lib/site';
 import StructuredData from '../components/StructuredData';
+import TilapiaBudget from '../components/TilapiaBudget';
 import SaturdayTraining from '../components/SaturdayTraining';
 import './service.css';
 
@@ -41,13 +42,16 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
           </div>
           <aside className="serviceHighlight">
             {page.slug === 'fish-tanks-uganda' && <img className="serviceIllustration" src="/images/tank-rim.webp" width="760" height="448" alt="Illustration of the blue liner folded over a tank rim" />}
-            {page.slug === 'fish-farming-training-uganda' && <figure className="trainingIllustration"><img className="serviceIllustration" src="/images/tank-training.webp" width="760" height="448" alt="An instructor demonstrating a hand net beside a fish tank" /><figcaption>Illustration of a practical training session.</figcaption></figure>}
-            <p className="eyebrow">PLAN YOUR NEXT STEP</p><h2>{page.highlight}</h2><p>{page.highlightNote}</p><a href="/finance">Explore your farm budget →</a></aside>
+            <p className="eyebrow">PLAN YOUR NEXT STEP</p><h2>{page.highlight}</h2><p>{page.highlightNote}</p>
+            {page.slug === 'fish-farming-training-uganda' && <figure className="trainingIllustration"><img className="serviceIllustration" src="/images/tank-layout.jpg" width="765" height="1020" alt="Two rows of blue-lined fish tanks under a metal frame" /><figcaption>Tank layout for practical work.</figcaption></figure>}
+            <a href="/finance">Explore your farm budget →</a></aside>
         </div>
       </section>
       <div className="container serviceBody">
         <article className="serviceArticle">
+          {page.slug === 'fish-farming-uganda' && <TilapiaBudget />}
           {page.slug === 'fish-farming-training-uganda' && <SaturdayTraining />}
+          {['fish-farming-training-uganda','fish-feeds-uganda','tilapia-fingerlings-uganda'].includes(page.slug) && <p><a href="/fish-farming-uganda#cost-of-1000-tilapia">See the worked budget for raising 1,000 tilapia</a></p>}
           {page.slug === 'fish-tanks-uganda' && (
             <div className="tankPhotos">
               <figure><img src="/images/tank-layout.jpg" alt="Two rows of round, blue-lined tanks beneath a metal frame" width="765" height="1020" /><figcaption>The tank layout viewed from the front.</figcaption></figure>
@@ -70,7 +74,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
           <section className="serviceNext"><h2>Talk through your next step</h2><p>Send your location, requirements and preferred date. The farm team will confirm the arrangements.</p><div className="heroActions"><a className="button primary" href={page.enquiry}>{page.action} →</a><a className="serviceTextLink" href={whatsappUrl(`Hello SANDS, I have a question about ${page.label.toLowerCase()}.`)} target="_blank" rel="noreferrer">Ask on WhatsApp</a></div></section>
         </article>
         <aside className="serviceSidebar">
-          <section><h2>Visit SANDS</h2><p>{farmAddress}</p><p>Please call before travelling. Visits, training and site assessments require agreed arrangements and may have fees.</p><a href="tel:+256772402924">+256 772 402924</a><a href="mailto:james@sands.co.ug">james@sands.co.ug</a><a href={directionsUrl} target="_blank" rel="noreferrer">Find the farm on Google Maps →</a></section>
+          <section><h2>Visit SANDS</h2><p>{farmAddress}</p><p>Please call before travelling. Visits, training and site assessments require agreed arrangements and may have fees.</p><a href="tel:+256772402924">+256 772 402924</a><a href="mailto:james@sands.co.ug">james@sands.co.ug</a><a href={directionsUrl} target="_blank" rel="noreferrer">Find the farm on Google Maps →</a><p>Visited for training or collected an order? <a href={reviewUrl}>Leave an honest Google review</a></p></section>
           <nav aria-label="Other SANDS services"><h2>Explore SANDS</h2>{servicePages.filter(other => other.slug !== page.slug).map(other => <a key={other.slug} href={`/${other.slug}`}>{other.label} →</a>)}<a href="/finance">Farm-budget simulator →</a></nav>
         </aside>
       </div>

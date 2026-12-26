@@ -55,13 +55,14 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'fish-farming-training-uganda', label: 'Practical training',
-    title: 'Fish Farming Training in Uganda | Kampala Courses | SANDS',
-    description: 'Practical fish-farming training at SANDS in Kampala: one-day, two-week residential and two-month hatchery options. View fees and request your preferred date.',
-    heading: 'Practical fish-farming training in Kampala',
-    intro: 'Bring questions about the farm you want to start or the fish you already keep. Learn at SANDS Fish Farm in Kanyanya through practical sessions around your experience and project.',
-    highlight: 'One day from UGX 100,000', highlightNote: 'UGX 350,000 total for a one-day group of 4–10. All dates require confirmation.',
+    title: 'Fish Farming Training in Uganda – Online & Kampala Courses | SANDS',
+    description: 'Compare live online fish-farming training at UGX 50,000, a one-day Kampala practical at UGX 100,000 and 14-day residential training at UGX 1,400,000.',
+    heading: 'Fish-farming training in Uganda, online and in Kampala',
+    intro: 'Bring questions about the farm you want to start or the fish you already keep. Join a live online class from home or learn at SANDS Fish Farm in Kanyanya, Kampala.',
+    highlight: 'Training fees per person', highlightNote: 'Live online · UGX 50,000. One-day practical · UGX 100,000. 14-day residential · UGX 1,400,000, including meals and accommodation.',
     action: 'Choose a course and request a date', enquiry: '/enquire?topic=Training',
     prices: [
+      { label: 'Live online class', price: 'UGX 50,000 per person', note: '90 minutes on Zoom, including Q&A and a budget worksheet. Request a time for SANDS to confirm.' },
       { label: 'One-day practical', price: 'UGX 100,000 per person', note: 'UGX 350,000 total for 4–10 people.' },
       { label: 'Two-week residential', price: 'UGX 1,400,000 per person', note: 'UGX 4,900,000 total for 4–10 people. Meals and accommodation included.' },
       { label: 'Two-month hatchery', price: 'UGX 5,000,000', note: 'Plus operational costs. Covers catfish and tilapia; fingerling-sharing terms are agreed before starting.' },
@@ -73,25 +74,24 @@ export const servicePages: ServicePage[] = [
     ],
     questions: [
       { question: 'Does selecting a date reserve my place?', answer: 'No. It sends a request. SANDS confirms the dates, capacity, session arrangements and payment details before the booking is accepted.' },
-      { question: 'Can four people use the group rate?', answer: 'Yes. The published group rates apply to groups of 4–10 people. Enter your group size in the enquiry calculator.' },
+      { question: 'Can four people use the group rate?', answer: 'The group rates apply to one-day practical and residential courses for 4–10 people. Online places cost UGX 50,000 per person. Enter your group size in the enquiry calculator.' },
       { question: 'What does the hatchery fee include?', answer: 'The published two-month fee is UGX 5,000,000 plus operational costs. It covers tilapia and catfish hatchery training. The fish produced are shared under terms agreed before starting.' },
     ],
   },
   {
     slug: 'fish-feeds-uganda', label: 'Fish feeds',
     title: 'Catfish & Tilapia Fish Feeds in Uganda | SANDS Kampala',
-    description: 'Custom floating and sinking fish feeds from SANDS in Kampala. Discuss species, fish size, pellet type and formulation. Minimum order 500 kg; request a quote.',
+    description: 'Custom floating and sinking fish feeds from SANDS in Kampala. Discuss species, fish size, pellet type and formulation. UGX 3,500/kg, minimum one tonne. Request a quote.',
     heading: 'Fish feeds for catfish and tilapia in Uganda',
     intro: 'Choose floating or sinking feed around the fish you are keeping. SANDS Fish Farm in Kanyanya, Kampala supplies feeds customised to your species, growth stage and requirements, with the specification and production timing agreed before supply.',
-    highlight: 'Floating or sinking feeds', highlightNote: 'Customised to your needs. Minimum order 500 kg; specification, price and transport confirmed in your quotation.',
+    highlight: 'Floating or sinking feeds', highlightNote: 'Customised to your needs. UGX 3,500 per kg. Minimum one tonne (1,000 kg), costing UGX 3,500,000 before transport.',
     action: 'Calculate a feed order', enquiry: '/enquire?topic=Fish%20feeds',
     prices: [
-      { label: 'Tilapia feed — guide rate', price: 'UGX 2,900 per kg', note: '500 kg: UGX 1,450,000 at this rate, before transport. Confirm the rate for your chosen feed specification.' },
-      { label: 'Catfish feed — guide rate', price: 'UGX 3,500 per kg', note: '500 kg: UGX 1,750,000 at this rate, before transport. Confirm the rate for your chosen feed specification.' },
+      { label: 'Tilapia and catfish feed', price: 'UGX 3,500 per kg', note: 'One tonne costs UGX 3,500,000 before transport. Confirm pellet size, production and delivery when ordering.' },
     ],
     sections: [
       { heading: 'Feed customised to your farm', paragraphs: ['SANDS supplies both floating and sinking feeds. Tell us your preferred type, or ask us to discuss the options for your feeding method and system. We agree on the formulation and pellet size around your species, fish size and requirements.', 'We do not keep ready stock. Please order in advance and agree on the production and collection dates. The published guide rates help you start a budget; SANDS confirms the final price for your chosen floating or sinking feed specification in the quotation.'] },
-      { heading: 'Information for a useful quotation', bullets: ['Species: catfish, tilapia or a breakdown for a mixed order.', 'Floating or sinking feed, or a request for help choosing.', 'Average fish weight or growth stage, the number of fish and any formulation requirements.', 'Feed quantity in kilograms, with a minimum order of 500 kg.', 'Required date, district and collection or delivery preference.'] },
+      { heading: 'Information for a useful quotation', bullets: ['Species: catfish, tilapia or a breakdown for a mixed order.', 'Floating or sinking feed, or a request for help choosing.', 'Average fish weight or growth stage, the number of fish and any formulation requirements.', 'Feed quantity in kilograms, with a minimum order of one tonne.', 'Required date, district and collection or delivery preference.'] },
       { heading: 'Plan the full feeding period', paragraphs: ['Feed is a recurring cost, so budget beyond the first bag. Record what you feed and how the fish grow, then review the plan as the stock changes. Our farm-budget simulator lets you explore feed costs alongside fingerlings, tanks, water and power.', 'The calculator on the enquiry page shows the goods total at the published rate. SANDS confirms the final specification, production timing and any transport cost before accepting the order.'] },
     ],
     questions: [
@@ -121,8 +121,8 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'fish-farming-uganda', label: 'Start fish farming',
-    title: 'Starting Fish Farming in Uganda | Practical Planning | SANDS',
-    description: 'Plan a fish-farming project in Uganda with SANDS: compare ponds and tanks, budget for fingerlings and feed, explore practical training and request advice.',
+    title: 'Starting Fish Farming in Uganda | Cost of Raising 1,000 Tilapia | SANDS',
+    description: 'Work through a 1,000-tilapia budget using SANDS prices. See feed used, cash needed for a tonne, harvest assumptions and the break-even selling price.',
     heading: 'Starting fish farming in Uganda',
     intro: 'Before buying fish, work through the space, water, feed budget and daily attention your farm will need. SANDS Fish Farm in Kanyanya, Kampala combines hatchery work, grow-out, feed supply, tank systems and practical training.',
     highlight: '1,000 fingerlings × UGX 500 = UGX 500,000', highlightNote: 'This covers the fish alone. Budget separately for feed through harvest, transport to your farm, and pond preparation or tank installation. Enter your own quantities and costs in the calculator.',
@@ -130,7 +130,7 @@ export const servicePages: ServicePage[] = [
     sections: [
       { heading: 'Begin with the site and the market', paragraphs: ['Write down your location, available space, water source and power supply. Decide who you expect to sell fish to and what size they want. A pond, tank or recirculating system should follow those practical requirements.', 'Tell us whether you plan to keep catfish or tilapia, whether you already have infrastructure and how much time someone can spend at the farm each day. We can use that information to discuss training or the next steps for an assessment.'] },
       { heading: 'Budget beyond the tank and the first stocking', bullets: ['Tank or pond preparation, circulation, filtration and aeration where required.', 'Fingerlings, their transport and arrangements for stocking.', 'Feed through the production period, with room for changing requirements.', 'Water, power, labour, cleaning, maintenance and backup arrangements.', 'Harvesting, transport to market and allowance for delays or losses.'] },
-      { heading: 'Use actual prices and clear assumptions', paragraphs: ['SANDS publishes fingerlings at UGX 500 each. Floating and sinking feeds are customised to the customer’s needs, with a 500 kg minimum feed order. Published feed guide rates are UGX 2,900/kg for tilapia and UGX 3,500/kg for catfish; confirm the final price for your specification. Fish availability, dates and delivery charges also need confirmation.', 'Our farm-budget simulator lets you change assumptions and see their effect on the budget. Check those assumptions with the farm before investing. Neither a calculator nor a stocking target guarantees the final harvest or profit.'] },
+      { heading: 'Use actual prices and clear assumptions', paragraphs: ['SANDS publishes fingerlings at UGX 500 each. Floating and sinking feeds are customised to the customer’s needs, with a one-tonne minimum order at UGX 3,500/kg for both tilapia and catfish. Fish availability, dates and delivery charges also need confirmation.', 'Our farm-budget simulator lets you change assumptions and see their effect on the budget. Check those assumptions with the farm before investing. Neither a calculator nor a stocking target guarantees the final harvest or profit.'] },
       { heading: 'Learn before committing to a full setup', paragraphs: ['One-day practical training starts at UGX 100,000 per person, or UGX 350,000 total for 4–10 people. Longer residential and hatchery options are also available.', 'Ask about pond or tank preparation, feeding, grading, records and water management. Bring the questions from your own project. Call before visiting Plot 3A, Drake Lane, Kanyanya, off Bahai Road, Kampala.'] },
     ],
     questions: [

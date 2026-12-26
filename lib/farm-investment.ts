@@ -66,11 +66,11 @@ function scenarios(inputs: FarmInputs, result: FarmResult): Scenario[] {
     const commonRunning = result.energyCost + result.supportCost + result.waterTestingCost + result.waterExchangeCost + result.otherSeasonCost;
     const firstCycleOutlay = (
       result.infrastructure + result.fingerlingsCost
-      + additionalFirstFeedKg * species.feedPriceKg
+      + additionalFirstFeedKg * result.feedRate
       + commonRunning + result.initialFillWaterCost
     ) * 1.1;
     const recurringOutlay = (
-      result.repeatFingerlingsCost + feedKg * species.feedPriceKg + commonRunning
+      result.repeatFingerlingsCost + feedKg * result.feedRate + commonRunning
     ) * 1.1;
     const sales = harvestKg * priceKg;
     const firstCycleCashResult = sales - firstCycleOutlay;

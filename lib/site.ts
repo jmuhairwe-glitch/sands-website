@@ -3,7 +3,9 @@ import type { Metadata } from 'next';
 export const siteUrl = 'https://sands.co.ug';
 export const farmAddress = 'Plot 3A, Drake Lane, Kanyanya, off Bahai Road, Kampala, Uganda';
 export const whatsappUrl = (message: string) => `https://wa.me/256756188061?text=${encodeURIComponent(message)}`;
-export const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`SANDS FISH FARM ${farmAddress}`)}`;
+const farmPlaceId = 'ChIJH8Hj-Yu6fRcRPbh41oBXoz0';
+export const reviewUrl = 'https://search.google.com/local/writereview?placeid=' + farmPlaceId;
+export const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`SANDS FISH FARM ${farmAddress}`)}&query_place_id=${farmPlaceId}`;
 
 export function pageMetadata(title: string, description: string, path = '/'): Metadata {
   const url = new URL(path, siteUrl).href;

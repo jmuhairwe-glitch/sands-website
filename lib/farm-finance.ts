@@ -1,3 +1,4 @@
+import {feedPriceUgxPerKg} from "./feed-offer";
 /**
  * Preliminary aquaculture budgeting model, not a stocking approval, quote or loan offer.
  * Tank, pump, filter, aeration, installation, feed and selling-price inputs were
@@ -74,6 +75,7 @@ export type FarmResult = {
   repeatFingerlingsCost: number;
   repeatFeedCost: number;
   fingerlingsCost: number; // additional first-cycle fingerlings outside package
+  feedRate: number;
   feedCost: number; // additional first-cycle feed outside included starter bag
   energyCost: number;
   supportCost: number;
@@ -89,8 +91,8 @@ export type FarmResult = {
 };
 
 export const SPECIES = {
-  catfish: { label: "African catfish", densityKgM3: 160, feedPriceKg: 2500, fingerlingPrice: 500, defaultFcr: 1.3, defaultHarvestKg: 1, defaultSalePriceKg: 15000 },
-  tilapia: { label: "Tilapia", densityKgM3: 20, feedPriceKg: 2900, fingerlingPrice: 500, defaultFcr: 1.5, defaultHarvestKg: .6, defaultSalePriceKg: 10000 },
+  catfish: { label: "African catfish", densityKgM3: 160, feedPriceKg: feedPriceUgxPerKg, fingerlingPrice: 500, defaultFcr: 1.3, defaultHarvestKg: 1, defaultSalePriceKg: 15000 },
+  tilapia: { label: "Tilapia", densityKgM3: 20, feedPriceKg: feedPriceUgxPerKg, fingerlingPrice: 500, defaultFcr: 1.5, defaultHarvestKg: .6, defaultSalePriceKg: 10000 },
 } as const;
 
 export const DEFAULTS: FarmInputs = {
@@ -237,8 +239,9 @@ function calculate(inputs: FarmInputs, tanks: number): FarmResult {
   const additionalFeedKg = Math.max(0, feedKg - includedStarterFeedKg);
   const fingerlingsCost = isSandsPackage ? 0 : fishStocked * species.fingerlingPrice;
   const repeatFingerlingsCost = fishStocked * species.fingerlingPrice;
-  const feedCost = additionalFeedKg * species.feedPriceKg;
-  const repeatFeedCost = feedKg * species.feedPriceKg;
+  const feedRate = isSandsPackage ? 2500 : species.feedPriceKg; // Existing subsidised catfish package assumption.
+  const feedCost = additionalFeedKg * feedRate;
+  const repeatFeedCost = feedKg * feedRate;
   // Pump input is SANDS-reported 500 W per shared pump; this is separate
   // from the 50,000 L/h nominal hydraulic rating. SANDS reports a 40 W
   // aerator. The model provisionally assumes one 40 W aerator per tank.
@@ -304,7 +307,7 @@ function calculate(inputs: FarmInputs, tanks: number): FarmResult {
     firstCycleFreshWaterLitres, dailyDischargeLitres,
     waterExchangeCost, initialFillWaterCost, waterSupplyCost, otherSeasonCost,
     extraFiltrationBudget,
-    infrastructure, isSandsPackage, packageCost, upgradedTank, upgradePricingPending,
+    infrastructure, feedRate, isSandsPackage, packageCost, upgradedTank, upgradePricingPending,
     upgradedTankExtraCost, backupAllowance,
     includedFingerlings, includedStarterFeedKg, additionalFeedKg,
     repeatFingerlingsCost, repeatFeedCost,
